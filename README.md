@@ -1,6 +1,6 @@
 # NumPy Neural Network
 
-A two-layer neural network trained on MNIST, written from scratch in NumPy. It uses no autograd or deep learning framework. I derived every gradient by hand, coded the backward pass directly, and checked it against numerical gradients before trusting it.
+A two-layer neural network trained on MNIST, written from scratch in NumPy. It uses no autograd or deep learning framework.
 
 Final test accuracy is 97.77%.
 
