@@ -68,14 +68,6 @@ The model also keeps an exponential moving average (EMA) of its weights with dec
 
 The EMA comes out slightly ahead on every number, but the margins are tiny: 4 more correct test images out of 10,000. One seed can't separate a gap that small from run-to-run noise. The clearer difference is in the validation curve. Without the EMA, validation loss bounces from epoch to epoch (0.0744 at epoch 21, then 0.0773 at epoch 22), and with it on, the curve is smooth. That makes early stopping less likely to pick a lucky noisy epoch as the best one. The trade-off is a slow start: a decay of 0.999 averages over roughly the last 1,000 updates, but one epoch is only about 780 updates. After the first epoch the averaged weights are still partly the random initialization, which is why validation loss starts above training loss in the plot.
 
-## Bugs worth remembering
-
-The first working version trained, but its loss sat at 2.303 and wouldn't move. That's $\ln 10$, the loss of a network guessing uniformly across 10 digits. Two separate bugs caused it:
-
-- The pixels were divided by 255 twice, so the largest input value was 0.0039 instead of 1.
-- He scaling was applied twice, so $W_1$ had a standard deviation of 0.0026 instead of about 0.05.
-
-Together they made the inputs and weights so small that the network's outputs were close to uniform. A 136-epoch run on the bad setup only reached 83% training accuracy. Fixing both bugs was enough to get the network training normally.
 
 ## Running it
 
