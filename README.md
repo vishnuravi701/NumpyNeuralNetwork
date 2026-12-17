@@ -40,7 +40,7 @@ $$dA_1 = dZ_2 W_2^\top, \quad dZ_1 = dA_1 \odot \mathbf{1}[Z_1 > 0]$$
 
 $$dW_1 = X^\top dZ_1, \quad db_1 = \textstyle\sum_{\text{rows}} dZ_1$$
 
-I worked these out in index notation first and then converted each one to matrix form. Writing out the shape of every array on paper beforehand caught most of the mistakes.
+I worked these out in index notation first and then converted each one to matrix form. Writing all this out was surprisingly enjoyable, and I'd recommend it to anybody familiar with calculus.
 
 ## Checking the gradients
 
